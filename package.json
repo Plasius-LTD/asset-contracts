@@ -110,7 +110,7 @@
     "postcss": "8.5.26"
   },
   "dependencies": {
-    "@plasius/gpu-model-core": "0.7.2",
-    "@plasius/gpu-shader": "^0.1.12"
+    "@plasius/gpu-model-core": "0.7.3",
+    "@plasius/gpu-shader": "^0.1.14"
   }
 }
