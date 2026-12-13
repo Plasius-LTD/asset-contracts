@@ -2,6 +2,20 @@
 
 ## Unreleased
 
+- **Added**
+  - (placeholder)
+
+- **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.8.6] - 2026-12-13
+
 - Refresh npm dependency lockfile to current supported stable versions (weekly maintenance, 2026-12-13). Refresh published Plasius package baselines after upstream releases.
 
 - **Added**
@@ -472,3 +486,4 @@
 [0.8.3]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.3
 [0.8.4]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.4
 [0.8.5]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.5
+[0.8.6]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.6
