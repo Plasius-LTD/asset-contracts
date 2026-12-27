@@ -6,6 +6,20 @@
   - (placeholder)
 
 - **Changed**
+  - (placeholder)
+
+- **Fixed**
+  - (placeholder)
+
+- **Security**
+  - (placeholder)
+
+## [0.9.0] - 2026-12-27
+
+- **Added**
+  - (placeholder)
+
+- **Changed**
   - Breaking input change for the next pre-1.0 minor release (#75).
     `createStandardScreenshotPlan` now throws `RangeError` before creating a
     plan unless each supplied dimension is a positive safe integer. Convert
@@ -490,3 +504,4 @@
 [0.8.4]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.4
 [0.8.5]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.5
 [0.8.6]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.8.6
+[0.9.0]: https://github.com/Plasius-LTD/asset-contracts/releases/tag/v0.9.0
