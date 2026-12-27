@@ -144,6 +144,38 @@ describe("asset contracts", () => {
     expect(plan[0]?.width).toBe(1600);
   });
 
+  it.each([
+    [1, 1],
+    [1200, 800],
+    [Number.MAX_SAFE_INTEGER, 1],
+    [1, Number.MAX_SAFE_INTEGER],
+  ])("preserves the immutable screenshot plan at %i by %i pixels", (width, height) => {
+    const plan = createStandardScreenshotPlan(width, height);
+    expect(plan).toHaveLength(12);
+    expect(Object.isFrozen(plan)).toBe(true);
+    expect(plan.every(Object.isFrozen)).toBe(true);
+    expect(plan).toEqual(ASSET_SCREENSHOT_KINDS.map((kind) => ({
+      kind,
+      label: kind.replace(/-/gu, " "),
+      width,
+      height,
+    })));
+  });
+
+  it("defaults each screenshot dimension independently", () => {
+    expect(createStandardScreenshotPlan()).toEqual(createStandardScreenshotPlan(1600, 1000));
+    expect(createStandardScreenshotPlan(undefined, 720)).toEqual(createStandardScreenshotPlan(1600, 720));
+    expect(createStandardScreenshotPlan(1920)).toEqual(createStandardScreenshotPlan(1920, 1000));
+  });
+
+  it.each([0, -1, 0.5, NaN, Infinity, -Infinity, Number.MAX_SAFE_INTEGER + 1])(
+    "rejects invalid pixel count %s on either axis",
+    (invalid) => {
+      expect(() => createStandardScreenshotPlan(invalid, 800)).toThrow(RangeError);
+      expect(() => createStandardScreenshotPlan(1200, invalid)).toThrow(RangeError);
+    }
+  );
+
   it("creates immutable asset job records", () => {
     const job = createAssetJobRecord({
       jobId: "assetjob.eames-chair.intake",

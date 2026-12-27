@@ -727,10 +727,17 @@ export async function validateGpuAssetFiles(
   return manifest;
 }
 
+/** Create the frozen standard capture list. Both pixel counts must be positive safe integers. */
 export function createStandardScreenshotPlan(
   width = 1600,
   height = 1000
 ): readonly AssetScreenshotPlanItem[] {
+  if (!Number.isSafeInteger(width) || width < 1) {
+    throw new RangeError("Screenshot width must be a positive safe integer in pixels.");
+  }
+  if (!Number.isSafeInteger(height) || height < 1) {
+    throw new RangeError("Screenshot height must be a positive safe integer in pixels.");
+  }
   return Object.freeze(
     ASSET_SCREENSHOT_KINDS.map((kind) =>
       Object.freeze({

@@ -97,6 +97,26 @@ The exported surface covers:
 - generic manifest inference plus byte-verified typed promotion that preserves
   specialized manifest fields
 
+## Standard screenshot plans
+
+`createStandardScreenshotPlan(width, height)` returns a frozen array of 12
+frozen capture records in `ASSET_SCREENSHOT_KINDS` order. Omitted or
+`undefined` arguments default independently to 1600 pixels wide and 1000
+pixels high.
+
+In the next pre-1.0 minor release, each dimension must be a positive safe
+integer. Invalid input throws `RangeError` before the function creates any
+records. When migrating from 0.8.6, convert layout measurements to whole
+pixel counts before calling this helper. Numeric strings are rejected.
+Both `createStandardScreenshotPlan(1, 1)` and
+`createStandardScreenshotPlan(1200, 800)` are valid. The host renderer
+remains responsible for device limits and allocation budgets.
+
+The host evaluates `asset.pipeline.unified-ai-assets.enabled` and retains
+existing catalog review permissions. To roll back, disable the unified flow
+in the host or restore the prior package version. Input checks always apply
+when calling this helper.
+
 ## Canonical Model Resource Qualification
 
 `qualifyModelResourceManifest` binds an existing `AssetManifest` to a published
